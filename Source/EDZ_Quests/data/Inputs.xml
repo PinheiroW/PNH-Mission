@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<modded_inputs>
+	<inputs>
+		<actions>
+			<input name="UAEDZQuestsJournal" loc="EDZ Quests: open the quest journal" />
+			<input name="UAEDZQuestsHud" loc="EDZ Quests: HUD on / marker only / off" />
+		</actions>
+	</inputs>
+	<preset name="default">
+		<input name="UAEDZQuestsJournal">
+			<btn name="kO" />
+		</input>
+		<input name="UAEDZQuestsHud">
+			<btn name="kK" />
+		</input>
+	</preset>
+</modded_inputs>

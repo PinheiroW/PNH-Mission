@@ -1,0 +1,44 @@
+# Ignore everything by default
+/*
+
+# Project source
+!/Source/
+
+# Editable assets
+!/Assets/
+
+# Development tools
+!/Tools/
+!/Build_PNH_Mission.ps1
+
+# Documentation
+!/Documentation/
+!/Examples/
+!/README.md
+!/CHANGELOG.md
+!/THIRD_PARTY_NOTICES.md
+!/.gitignore
+!/.gitattributes
+
+# Generated files
+*.pbo
+*.bisign
+*.biprivatekey
+*.log
+*.rpt
+*.zip
+*.7z
+*.tmp
+*.bak
+*.exe
+*.dll
+
+# Sensitive data
+.env
+.env.*
+**/profiles/
+**/storage_*/
+**/credentials.json
+**/secrets.json
+**/serverDZ.cfg
+**/.vscode/

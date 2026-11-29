@@ -1,0 +1,14 @@
+* text=auto
+*.c text
+*.cpp text
+*.layout text
+*.json text
+*.xml text
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.paa binary
+*.p3d binary
+*.png binary
+*.tga binary
+*.ogg binary
+*.edds binary

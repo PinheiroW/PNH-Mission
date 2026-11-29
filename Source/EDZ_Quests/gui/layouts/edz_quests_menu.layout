@@ -1,0 +1,959 @@
+FrameWidgetClass edz_quests_menu_root {
+ position 0 0
+ size 1 1
+ hexactpos 0
+ vexactpos 0
+ hexactsize 0
+ vexactsize 0
+ {
+  PanelWidgetClass panel {
+   color 0 0 0 0
+   position 0 0
+   size 1536 720
+   halign center_ref
+   valign center_ref
+   hexactpos 0
+   vexactpos 0
+   hexactsize 1
+   vexactsize 1
+   style rover_sim_colorable
+   {
+    PanelWidgetClass pnh_menu_back {
+     ignorepointer 1
+     color 0.035 0.038 0.045 0.30
+     position 38 38
+     size 1460 644
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     style rover_sim_colorable
+    }
+    ImageWidgetClass frame_img {
+     ignorepointer 1
+     color 1 1 1 1
+     position 0 0
+     size 1536 720
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     imageTexture "EDZ_Quests/gui/textures/menu_frame.paa"
+     mode blend
+     "src alpha" 1
+     stretch 1
+    }
+    ImageWidgetClass banner_img {
+     ignorepointer 1
+     color 1 1 1 1
+     position 60 38
+     size 240 110
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     imageTexture "EDZ_Quests/gui/textures/menu_banner.paa"
+     mode blend
+     "src alpha" 1
+     stretch 1
+    }
+    PanelWidgetClass pnh_brand_accent {
+     ignorepointer 1
+     color 0.72 0.10 0.14 1
+     position 82 137
+     size 75 3
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     style rover_sim_colorable
+    }
+    PanelWidgetClass pnh_brand_rule {
+     ignorepointer 1
+     color 0.24 0.25 0.27 1
+     position 164 137
+     size 115 3
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     style rover_sim_colorable
+    }
+    TextWidgetClass title {
+     ignorepointer 1
+     position 83 42
+     size 210 60
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     text "PNH"
+     font "gui/fonts/sdf_MetronBook72"
+     "exact text" 1
+     "exact text size" 48
+     "text halign" left
+     "text valign" center
+     "text color" 1 1 1 1
+    }
+    TextWidgetClass pnh_brand_subtitle {
+     ignorepointer 1
+     position 84 103
+     size 205 30
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     text "MISSION 2.0"
+     font "gui/fonts/sdf_MetronBook72"
+     "exact text" 1
+     "exact text size" 18
+     "text halign" left
+     "text valign" center
+     "text color" 0.78 0.79 0.81 1
+    }
+    PanelWidgetClass pnh_header_divider {
+     ignorepointer 1
+     color 0.31 0.32 0.34 1
+     position 60 156
+     size 1416 2
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     style rover_sim_colorable
+    }
+    TextWidgetClass subtitle {
+     ignorepointer 1
+     position 330 44
+     size 1090 40
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     text ""
+     font "gui/fonts/sdf_MetronBook72"
+     "exact text" 1
+     "exact text size" 28
+     "text halign" left
+     "text valign" center
+     "text color" 1 1 1 1
+    }
+    TextWidgetClass greeting {
+     ignorepointer 1
+     position 330 91
+     size 1090 36
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     text ""
+     font "gui/fonts/sdf_MetronLight72"
+     "exact text" 1
+     "exact text size" 18
+     "text halign" left
+     "text valign" center
+     "text color" 0.85 0.83 0.78 1
+    }
+    ImageWidgetClass img_close {
+     ignorepointer 1
+     color 0.95 0.50 0.50 1
+     position 1346 172
+     size 130 52
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     imageTexture "EDZ_Quests/gui/textures/btn_plate.paa"
+     mode blend
+     "src alpha" 1
+     stretch 1
+    }
+    ButtonWidgetClass close {
+     position 1346 172
+     size 130 52
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     style Empty
+     "no focus" 0
+    }
+    TextWidgetClass lbl_close {
+     ignorepointer 1
+     position 1346 172
+     size 130 52
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     text "FECHAR"
+     font "gui/fonts/sdf_MetronBook72"
+     "exact text" 1
+     "exact text size" 18
+     "text halign" center
+     "text valign" center
+     "text color" 0.08 0.08 0.1 1
+    }
+    ImageWidgetClass img_tab_quests {
+     ignorepointer 1
+     color 1 1 1 1
+     position 60 172
+     size 220 52
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     imageTexture "EDZ_Quests/gui/textures/tab_plate.paa"
+     mode blend
+     "src alpha" 1
+     stretch 1
+    }
+    ImageWidgetClass ico_tab_quests {
+     ignorepointer 1
+     color 0.79 0.77 0.72 1
+     position 78 184
+     size 28 28
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     imageTexture "EDZ_Quests/gui/textures/ico_quests.paa"
+     mode blend
+     "src alpha" 1
+     stretch 1
+    }
+    ButtonWidgetClass tab_quests {
+     position 60 172
+     size 220 52
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     style Empty
+     "no focus" 0
+    }
+    TextWidgetClass lbl_tab_quests {
+     ignorepointer 1
+     position 112 172
+     size 162 52
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     text "MISSÕES"
+     font "gui/fonts/sdf_MetronBook72"
+     "exact text" 1
+     "exact text size" 16
+     "text halign" left
+     "text valign" center
+     "text color" 0.79 0.77 0.72 1
+    }
+    ImageWidgetClass img_tab_journal {
+     ignorepointer 1
+     color 1 1 1 1
+     position 288 172
+     size 220 52
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     imageTexture "EDZ_Quests/gui/textures/tab_plate.paa"
+     mode blend
+     "src alpha" 1
+     stretch 1
+    }
+    ImageWidgetClass ico_tab_journal {
+     ignorepointer 1
+     color 0.79 0.77 0.72 1
+     position 306 184
+     size 28 28
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     imageTexture "EDZ_Quests/gui/textures/ico_journal.paa"
+     mode blend
+     "src alpha" 1
+     stretch 1
+    }
+    ButtonWidgetClass tab_journal {
+     position 288 172
+     size 220 52
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     style Empty
+     "no focus" 0
+    }
+    TextWidgetClass lbl_tab_journal {
+     ignorepointer 1
+     position 340 172
+     size 162 52
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     text "DIÁRIO"
+     font "gui/fonts/sdf_MetronBook72"
+     "exact text" 1
+     "exact text size" 16
+     "text halign" left
+     "text valign" center
+     "text color" 0.79 0.77 0.72 1
+    }
+    ImageWidgetClass img_tab_achieve {
+     ignorepointer 1
+     color 1 1 1 1
+     position 516 172
+     size 220 52
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     imageTexture "EDZ_Quests/gui/textures/tab_plate.paa"
+     mode blend
+     "src alpha" 1
+     stretch 1
+    }
+    ImageWidgetClass ico_tab_achieve {
+     ignorepointer 1
+     color 0.79 0.77 0.72 1
+     position 534 184
+     size 28 28
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     imageTexture "EDZ_Quests/gui/textures/ico_achieve.paa"
+     mode blend
+     "src alpha" 1
+     stretch 1
+    }
+    ButtonWidgetClass tab_achieve {
+     position 516 172
+     size 220 52
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     style Empty
+     "no focus" 0
+    }
+    TextWidgetClass lbl_tab_achieve {
+     ignorepointer 1
+     position 568 172
+     size 162 52
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     text "CONQUISTAS"
+     font "gui/fonts/sdf_MetronBook72"
+     "exact text" 1
+     "exact text size" 16
+     "text halign" left
+     "text valign" center
+     "text color" 0.79 0.77 0.72 1
+    }
+    ImageWidgetClass img_tab_admin {
+     ignorepointer 1
+     color 1 1 1 1
+     position 744 172
+     size 220 52
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     imageTexture "EDZ_Quests/gui/textures/tab_plate.paa"
+     mode blend
+     "src alpha" 1
+     stretch 1
+    }
+    ImageWidgetClass ico_tab_admin {
+     ignorepointer 1
+     color 0.79 0.77 0.72 1
+     position 762 184
+     size 28 28
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     imageTexture "EDZ_Quests/gui/textures/ico_admin.paa"
+     mode blend
+     "src alpha" 1
+     stretch 1
+    }
+    ButtonWidgetClass tab_admin {
+     position 744 172
+     size 220 52
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     style Empty
+     "no focus" 0
+    }
+    TextWidgetClass lbl_tab_admin {
+     ignorepointer 1
+     position 796 172
+     size 162 52
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     text "ADMIN"
+     font "gui/fonts/sdf_MetronBook72"
+     "exact text" 1
+     "exact text size" 16
+     "text halign" left
+     "text valign" center
+     "text color" 0.79 0.77 0.72 1
+    }
+    TextWidgetClass cmd_label {
+     ignorepointer 1
+     position 980 172
+     size 56 52
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     text "Cmd"
+     font "gui/fonts/sdf_MetronLight72"
+     "exact text" 1
+     "exact text size" 17
+     "text halign" right
+     "text valign" center
+     "text color" 0.85 0.85 0.85 1
+    }
+    EditBoxWidgetClass cmd_edit {
+     position 1044 182
+     size 286 32
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     style Default
+     text ""
+     font "gui/fonts/sdf_MetronLight24"
+    }
+    TextWidgetClass list_label {
+     ignorepointer 1
+     position 60 236
+     size 520 24
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     text "MISSÕES DISPONÍVEIS"
+     font "gui/fonts/sdf_MetronBook72"
+     "exact text" 1
+     "exact text size" 15
+     "text halign" left
+     "text valign" center
+     "text color" 0.85 0.64 0.25 1
+    }
+    ImageWidgetClass list_divider {
+     ignorepointer 1
+     color 0.68 0.68 0.68 1
+     position 60 262
+     size 520 6
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     imageTexture "EDZ_Quests/gui/textures/divider.paa"
+     mode blend
+     "src alpha" 1
+     stretch 1
+    }
+    PanelWidgetClass list_panel {
+     ignorepointer 1
+     clipchildren 0
+     color 0 0 0 0
+     position 60 284
+     size 520 288
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     style rover_sim_colorable
+    }
+    ImageWidgetClass list_track {
+     ignorepointer 1
+     color 1 1 1 1
+     position 590 284
+     size 16 288
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     imageTexture "EDZ_Quests/gui/textures/scroll_track.paa"
+     mode blend
+     "src alpha" 1
+     stretch 1
+    }
+    ImageWidgetClass list_thumb {
+     ignorepointer 1
+     color 0.70 0.70 0.70 1
+     position 590 284
+     size 16 60
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     imageTexture "EDZ_Quests/gui/textures/scroll_thumb.paa"
+     mode blend
+     "src alpha" 1
+     stretch 1
+    }
+    TextWidgetClass detail_label {
+     ignorepointer 1
+     position 620 236
+     size 400 24
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     text "DETALHES"
+     font "gui/fonts/sdf_MetronBook72"
+     "exact text" 1
+     "exact text size" 15
+     "text halign" left
+     "text valign" center
+     "text color" 0.92 0.92 0.92 1
+    }
+    ImageWidgetClass card_img {
+     ignorepointer 1
+     color 1 1 1 1
+     position 620 266
+     size 660 304
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     imageTexture "EDZ_Quests/gui/textures/card_plate.paa"
+     mode blend
+     "src alpha" 1
+     stretch 1
+    }
+    MultilineTextWidgetClass detail {
+     ignorepointer 1
+     color 1 1 1 1
+     position 714 372
+     size 476 110
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     text ""
+     font "gui/fonts/sdf_MetronLight72"
+     "exact text" 1
+     "exact text size" 15
+     "size to text h" 0
+     "size to text v" 0
+     "text halign" left
+     "text color" 0.9 0.88 0.82 1
+     wrap 1
+    }
+    TextWidgetClass d_title {
+     ignorepointer 1
+     position 650 278
+     size 580 30
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     text ""
+     font "gui/fonts/sdf_MetronBook72"
+     "exact text" 1
+     "exact text size" 24
+     "text halign" left
+     "text valign" center
+     "text color" 0.94 0.92 0.86 1
+    }
+    TextWidgetClass d_meta {
+     ignorepointer 1
+     position 650 309
+     size 580 20
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     text ""
+     font "gui/fonts/sdf_MetronLight72"
+     "exact text" 1
+     "exact text size" 14
+     "text halign" left
+     "text valign" center
+     "text color" 0.7 0.67 0.61 1
+    }
+    PanelWidgetClass card_scroll {
+     ignorepointer 1
+     clipchildren 1
+     color 0 0 0 0
+     position 650 332
+     size 580 172
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     style rover_sim_colorable
+     {
+    PanelWidgetClass card_content {
+     ignorepointer 1
+     clipchildren 0
+     color 0 0 0 0
+     position 0 0
+     size 580 172
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     style rover_sim_colorable
+     {
+    MultilineTextWidgetClass d_desc {
+     ignorepointer 1
+     color 1 1 1 1
+     position 0 0
+     size 580 60
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     text ""
+     font "gui/fonts/sdf_MetronLight72"
+     "exact text" 1
+     "exact text size" 15
+     "size to text h" 0
+     "size to text v" 0
+     "text halign" left
+     "text color" 0.89 0.86 0.8 1
+     wrap 1
+    }
+     }
+    }
+     }
+    }
+    ImageWidgetClass card_track {
+     ignorepointer 1
+     color 1 1 1 1
+     position 1240 332
+     size 10 172
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     imageTexture "EDZ_Quests/gui/textures/scroll_track.paa"
+     mode blend
+     "src alpha" 1
+     stretch 1
+    }
+    ImageWidgetClass card_thumb {
+     ignorepointer 1
+     color 0.70 0.70 0.70 1
+     position 1240 332
+     size 10 40
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     imageTexture "EDZ_Quests/gui/textures/scroll_thumb.paa"
+     mode blend
+     "src alpha" 1
+     stretch 1
+    }
+    ImageWidgetClass bar_bg {
+     ignorepointer 1
+     color 1 1 1 1
+     position 650 507
+     size 580 28
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     imageTexture "EDZ_Quests/gui/textures/progress_bar_bg.paa"
+     mode blend
+     "src alpha" 1
+     stretch 1
+    }
+    PanelWidgetClass bar_clip {
+     ignorepointer 1
+     clipchildren 1
+     color 0 0 0 0
+     position 662 512
+     size 556 18
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     style rover_sim_colorable
+     {
+    ImageWidgetClass bar_fill {
+     ignorepointer 1
+     color 0.8 0.8 0.8 1
+     position 0 0
+     size 556 18
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     imageTexture "EDZ_Quests/gui/textures/progress_bar_fill.paa"
+     mode blend
+     "src alpha" 1
+     stretch 1
+    }
+     }
+    }
+    TextWidgetClass bar_text {
+     ignorepointer 1
+     position 650 536
+     size 580 20
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     text ""
+     font "gui/fonts/sdf_MetronBook72"
+     "exact text" 1
+     "exact text size" 13
+     "text halign" center
+     "text valign" center
+     "text color" 0.91 0.76 0.48 1
+    }
+    PanelWidgetClass pick_panel {
+     ignorepointer 1
+     clipchildren 0
+     color 0 0 0 0
+     position 650 368
+     size 580 184
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     style rover_sim_colorable
+    }
+    TextWidgetClass reward_label {
+     ignorepointer 1
+     position 1296 236
+     size 180 20
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     text "RECOMPENSAS"
+     font "gui/fonts/sdf_MetronBook72"
+     "exact text" 1
+     "exact text size" 15
+     "text halign" left
+     "text valign" center
+     "text color" 0.85 0.64 0.25 1
+    }
+    TextWidgetClass tier_label {
+     ignorepointer 1
+     position 1296 236
+     size 180 20
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     text "SEU NÍVEL"
+     font "gui/fonts/sdf_MetronBook72"
+     "exact text" 1
+     "exact text size" 15
+     "text halign" center
+     "text valign" center
+     "text color" 0.85 0.64 0.25 1
+    }
+    PanelWidgetClass reward_panel {
+     ignorepointer 1
+     clipchildren 0
+     color 0.085 0.09 0.10 0.80
+     position 1296 262
+     size 180 300
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     style rover_sim_colorable
+    }
+    PanelWidgetClass ach_panel {
+     ignorepointer 1
+     clipchildren 0
+     color 0 0 0 0
+     position 60 262
+     size 1400 330
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     style rover_sim_colorable
+    }
+    ImageWidgetClass ach_track {
+     ignorepointer 1
+     color 1 1 1 1
+     position 1460 262
+     size 16 330
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     imageTexture "EDZ_Quests/gui/textures/scroll_track.paa"
+     mode blend
+     "src alpha" 1
+     stretch 1
+    }
+    ImageWidgetClass ach_thumb {
+     ignorepointer 1
+     color 0.70 0.70 0.70 1
+     position 1460 262
+     size 16 60
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     imageTexture "EDZ_Quests/gui/textures/scroll_thumb.paa"
+     mode blend
+     "src alpha" 1
+     stretch 1
+    }
+    TextWidgetClass status {
+     ignorepointer 1
+     position 60 574
+     size 1416 24
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     text ""
+     font "gui/fonts/sdf_MetronLight72"
+     "exact text" 1
+     "exact text size" 16
+     "text halign" left
+     "text valign" center
+     "text color" 0.94 0.82 0.54 1
+    }
+    ImageWidgetClass img_btn_action {
+     ignorepointer 1
+     color 0.95 0.50 0.50 1
+     position 88 602
+     size 436 56
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     imageTexture "EDZ_Quests/gui/textures/btn_plate.paa"
+     mode blend
+     "src alpha" 1
+     stretch 1
+    }
+    ButtonWidgetClass btn_action {
+     position 88 602
+     size 436 56
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     style Empty
+     "no focus" 0
+    }
+    TextWidgetClass lbl_btn_action {
+     ignorepointer 1
+     position 88 602
+     size 436 56
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     text "ACEITAR"
+     font "gui/fonts/sdf_MetronBook72"
+     "exact text" 1
+     "exact text size" 24
+     "text halign" center
+     "text valign" center
+     "text color" 0.08 0.08 0.1 1
+    }
+    ImageWidgetClass img_btn_mid {
+     ignorepointer 1
+     color 0.80 0.80 0.80 1
+     position 550 602
+     size 436 56
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     imageTexture "EDZ_Quests/gui/textures/btn_plate.paa"
+     mode blend
+     "src alpha" 1
+     stretch 1
+    }
+    ButtonWidgetClass btn_mid {
+     position 550 602
+     size 436 56
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     style Empty
+     "no focus" 0
+    }
+    TextWidgetClass lbl_btn_mid {
+     ignorepointer 1
+     position 550 602
+     size 436 56
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     text "ACOMPANHAR"
+     font "gui/fonts/sdf_MetronBook72"
+     "exact text" 1
+     "exact text size" 24
+     "text halign" center
+     "text valign" center
+     "text color" 0.08 0.08 0.1 1
+    }
+    ImageWidgetClass img_btn_secondary {
+     ignorepointer 1
+     color 0.80 0.80 0.80 1
+     position 1012 602
+     size 436 56
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     imageTexture "EDZ_Quests/gui/textures/btn_plate.paa"
+     mode blend
+     "src alpha" 1
+     stretch 1
+    }
+    ButtonWidgetClass btn_secondary {
+     position 1012 602
+     size 436 56
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     style Empty
+     "no focus" 0
+    }
+    TextWidgetClass lbl_btn_secondary {
+     ignorepointer 1
+     position 1012 602
+     size 436 56
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     text "ATUALIZAR"
+     font "gui/fonts/sdf_MetronBook72"
+     "exact text" 1
+     "exact text size" 24
+     "text halign" center
+     "text valign" center
+     "text color" 0.08 0.08 0.1 1
+    }
+   }
+  }
+ }
+}

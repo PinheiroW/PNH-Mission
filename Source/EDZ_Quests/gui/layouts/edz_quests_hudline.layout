@@ -1,0 +1,74 @@
+FrameWidgetClass hl {
+ ignorepointer 1
+ position 0 0
+ size 436 84
+ hexactpos 1
+ vexactpos 1
+ hexactsize 1
+ vexactsize 1
+ {
+    ImageWidgetClass hl_icon {
+     ignorepointer 1
+     color 1 1 1 1
+     position 0 0
+     size 24 24
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     imageTexture "EDZ_Quests/gui/textures/mk_quest_active.paa"
+     mode blend
+     "src alpha" 1
+     stretch 1
+    }
+    PanelWidgetClass hl_clip {
+     ignorepointer 1
+     clipchildren 1
+     color 0 0 0 0
+     position 32 0
+     size 288 84
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     style rover_sim_colorable
+     {
+    MultilineTextWidgetClass hl_text {
+     ignorepointer 1
+     color 1 1 1 1
+     position 0 0
+     size 288 84
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     text ""
+     font "gui/fonts/sdf_MetronBook72"
+     "exact text" 1
+     "exact text size" 16
+     "size to text h" 0
+     "size to text v" 0
+     "text halign" left
+     "text color" 0.9 0.88 0.84 1
+     wrap 1
+    }
+     }
+    }
+    TextWidgetClass hl_count {
+     ignorepointer 1
+     position 326 0
+     size 110 28
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     text ""
+     font "gui/fonts/sdf_MetronBook72"
+     "exact text" 1
+     "exact text size" 16
+     "text halign" right
+     "text valign" center
+     "text color" 0.85 0.64 0.25 1
+    }
+ }
+}

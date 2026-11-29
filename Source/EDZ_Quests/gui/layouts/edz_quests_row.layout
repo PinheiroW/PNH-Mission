@@ -1,0 +1,146 @@
+FrameWidgetClass row {
+ ignorepointer 1
+ position 0 0
+ size 520 48
+ hexactpos 1
+ vexactpos 1
+ hexactsize 1
+ vexactsize 1
+ {
+    PanelWidgetClass pnh_row_bg {
+     ignorepointer 1
+     clipchildren 0
+     color 0.26 0.27 0.29 1
+     position 2 2
+     size 516 44
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     style rover_sim_colorable
+     {
+    PanelWidgetClass pnh_row_bg_inner {
+     ignorepointer 1
+     color 0.09 0.095 0.105 1
+     position 1 1
+     size 514 42
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     style rover_sim_colorable
+    }
+     }
+    }
+    PanelWidgetClass row_sel {
+     ignorepointer 1
+     clipchildren 0
+     color 0.65 0.10 0.13 0.32
+     position 0 0
+     size 520 48
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     style rover_sim_colorable
+    }
+    PanelWidgetClass row_bar {
+     ignorepointer 1
+     clipchildren 0
+     color 0.82 0.15 0.18 1
+     position 0 6
+     size 3 36
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     style rover_sim_colorable
+    }
+    ImageWidgetClass row_star {
+     ignorepointer 1
+     color 1 1 1 1
+     position 6 8
+     size 30 30
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     imageTexture "EDZ_Quests/gui/textures/mk_tracked.paa"
+     mode blend
+     "src alpha" 1
+     stretch 1
+    }
+    ImageWidgetClass row_cat {
+     ignorepointer 1
+     color 0.72 0.7 0.65 1
+     position 44 9
+     size 28 28
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     imageTexture "EDZ_Quests/gui/textures/ico_quests.paa"
+     mode blend
+     "src alpha" 1
+     stretch 1
+    }
+    TextWidgetClass row_name {
+     ignorepointer 1
+     position 84 0
+     size 294 48
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     text ""
+     font "gui/fonts/sdf_MetronBook72"
+     "exact text" 1
+     "exact text size" 18
+     "text halign" left
+     "text valign" center
+     "text color" 0.9 0.88 0.84 1
+    }
+    TextWidgetClass pnh_group_title {
+     ignorepointer 1
+     position 84 0
+     size 428 48
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     text ""
+     font "gui/fonts/sdf_MetronBook72"
+     "exact text" 1
+     "exact text size" 18
+     "text halign" left
+     "text valign" center
+     "text color" 1 0.4 0.4 1
+    }
+    TextWidgetClass row_chip {
+     ignorepointer 1
+     position 380 0
+     size 132 48
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     text ""
+     font "gui/fonts/sdf_MetronBook72"
+     "exact text" 1
+     "exact text size" 13
+     "text halign" right
+     "text valign" center
+     "text color" 0.7 0.67 0.61 1
+    }
+    ButtonWidgetClass row_btn {
+     position 0 0
+     size 520 48
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     style Empty
+     "no focus" 0
+    }
+ }
+}

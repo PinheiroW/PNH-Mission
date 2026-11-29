@@ -1,0 +1,116 @@
+FrameWidgetClass slot {
+ ignorepointer 1
+ position 0 0
+ size 88 134
+ hexactpos 1
+ vexactpos 1
+ hexactsize 1
+ vexactsize 1
+ {
+    ImageWidgetClass slot_img {
+     ignorepointer 1
+     color 1 1 1 1
+     position 0 0
+     size 88 88
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     imageTexture "EDZ_Quests/gui/textures/reward_slot.paa"
+     mode blend
+     "src alpha" 1
+     stretch 1
+    }
+    ItemPreviewWidgetClass slot_preview {
+     ignorepointer 1
+     position 11 11
+     size 66 66
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+    }
+    ImageWidgetClass slot_icon {
+     ignorepointer 1
+     color 1 1 1 1
+     position 11 11
+     size 66 66
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     imageTexture "EDZ_Quests/gui/textures/mk_levelup.paa"
+     mode blend
+     "src alpha" 1
+     stretch 1
+    }
+    MultilineTextWidgetClass slot_name {
+     ignorepointer 1
+     color 1 1 1 1
+     position 14 20
+     size 60 50
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     text ""
+     font "gui/fonts/sdf_MetronLight72"
+     "exact text" 1
+     "exact text size" 11
+     "size to text h" 0
+     "size to text v" 0
+     "text halign" center
+     "text color" 0.85 0.82 0.76 1
+     wrap 1
+    }
+    PanelWidgetClass slot_badge {
+     ignorepointer 1
+     clipchildren 0
+     color 0.07 0.07 0.09 0.88
+     position 20 6
+     size 62 18
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     style rover_sim_colorable
+     {
+    TextWidgetClass slot_count {
+     ignorepointer 1
+     position 0 0
+     size 62 18
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     text ""
+     font "gui/fonts/sdf_MetronBook72"
+     "exact text" 1
+     "exact text size" 12
+     "text halign" center
+     "text valign" center
+     "text color" 0.91 0.76 0.48 1
+    }
+     }
+    }
+    MultilineTextWidgetClass slot_label {
+     ignorepointer 1
+     color 1 1 1 1
+     position 0 90
+     size 88 44
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     text ""
+     font "gui/fonts/sdf_MetronLight72"
+     "exact text" 1
+     "exact text size" 11
+     "size to text h" 0
+     "size to text v" 0
+     "text halign" center
+     "text color" 0.85 0.82 0.76 1
+     wrap 1
+    }
+ }
+}

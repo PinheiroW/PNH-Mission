@@ -1,0 +1,178 @@
+FrameWidgetClass med {
+ ignorepointer 1
+ position 0 0
+ size 330 140
+ hexactpos 1
+ vexactpos 1
+ hexactsize 1
+ vexactsize 1
+ {
+    PanelWidgetClass pnh_med_bg {
+     ignorepointer 1
+     clipchildren 0
+     color 0.26 0.27 0.29 1
+     position 2 2
+     size 326 136
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     style rover_sim_colorable
+     {
+    PanelWidgetClass pnh_med_bg_inner {
+     ignorepointer 1
+     color 0.09 0.095 0.105 1
+     position 1 1
+     size 324 134
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     style rover_sim_colorable
+    }
+     }
+    }
+    PanelWidgetClass med_sel {
+     ignorepointer 1
+     clipchildren 0
+     color 0.40 0.08 0.10 0.18
+     position 0 0
+     size 330 140
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     style rover_sim_colorable
+    }
+    ImageWidgetClass med_img {
+     ignorepointer 1
+     color 1 1 1 1
+     position 0 6
+     size 116 116
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     imageTexture "EDZ_Quests/gui/textures/medal_compass.paa"
+     mode blend
+     "src alpha" 1
+     stretch 1
+    }
+    TextWidgetClass med_title {
+     ignorepointer 1
+     position 128 12
+     size 200 28
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     text ""
+     font "gui/fonts/sdf_MetronBook72"
+     "exact text" 1
+     "exact text size" 20
+     "text halign" left
+     "text valign" center
+     "text color" 0.94 0.92 0.86 1
+    }
+    MultilineTextWidgetClass med_desc {
+     ignorepointer 1
+     color 1 1 1 1
+     position 128 40
+     size 200 40
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     text ""
+     font "gui/fonts/sdf_MetronLight72"
+     "exact text" 1
+     "exact text size" 14
+     "size to text h" 0
+     "size to text v" 0
+     "text halign" left
+     "text color" 0.7 0.67 0.61 1
+     wrap 1
+    }
+    ImageWidgetClass med_bar_bg {
+     ignorepointer 1
+     color 1 1 1 1
+     position 128 84
+     size 196 24
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     imageTexture "EDZ_Quests/gui/textures/progress_bar_bg.paa"
+     mode blend
+     "src alpha" 1
+     stretch 1
+    }
+    PanelWidgetClass med_clip {
+     ignorepointer 1
+     clipchildren 1
+     color 0 0 0 0
+     position 133 88
+     size 186 16
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     style rover_sim_colorable
+     {
+    PanelWidgetClass med_fill {
+     ignorepointer 1
+     color 0.62 0.13 0.16 1
+     position 0 0
+     size 186 16
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     style rover_sim_colorable
+    }
+     }
+    }
+    TextWidgetClass med_bar_text {
+     ignorepointer 1
+     position 128 84
+     size 196 24
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     text ""
+     font "gui/fonts/sdf_MetronBook72"
+     "exact text" 1
+     "exact text size" 12
+     "text halign" center
+     "text valign" center
+     "text color" 0.91 0.76 0.48 1
+    }
+    TextWidgetClass med_earned {
+     ignorepointer 1
+     position 128 112
+     size 200 20
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     text ""
+     font "gui/fonts/sdf_MetronBook72"
+     "exact text" 1
+     "exact text size" 12
+     "text halign" left
+     "text valign" center
+     "text color" 0.85 0.64 0.25 1
+    }
+    ButtonWidgetClass med_btn {
+     position 0 0
+     size 330 140
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     style Empty
+     "no focus" 0
+    }
+ }
+}

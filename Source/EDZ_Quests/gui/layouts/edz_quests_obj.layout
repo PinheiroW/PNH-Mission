@@ -1,0 +1,68 @@
+FrameWidgetClass obj {
+ ignorepointer 1
+ position 0 0
+ size 580 24
+ hexactpos 1
+ vexactpos 1
+ hexactsize 1
+ vexactsize 1
+ {
+    PanelWidgetClass pnh_obj_divider {
+     ignorepointer 1
+     color 0.20 0.21 0.23 0.65
+     position 0 23
+     size 580 1
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     style rover_sim_colorable
+    }
+    ImageWidgetClass obj_icon {
+     ignorepointer 1
+     color 1 1 1 1
+     position 0 1
+     size 22 22
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     imageTexture "EDZ_Quests/gui/textures/mk_quest_active.paa"
+     mode blend
+     "src alpha" 1
+     stretch 1
+    }
+    TextWidgetClass obj_text {
+     ignorepointer 1
+     position 32 0
+     size 460 24
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     text ""
+     font "gui/fonts/sdf_MetronLight72"
+     "exact text" 1
+     "exact text size" 15
+     "text halign" left
+     "text valign" center
+     "text color" 0.89 0.86 0.8 1
+    }
+    TextWidgetClass obj_count {
+     ignorepointer 1
+     position 496 0
+     size 84 24
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     text ""
+     font "gui/fonts/sdf_MetronBook72"
+     "exact text" 1
+     "exact text size" 15
+     "text halign" right
+     "text valign" center
+     "text color" 0.92 0.92 0.92 1
+    }
+ }
+}
