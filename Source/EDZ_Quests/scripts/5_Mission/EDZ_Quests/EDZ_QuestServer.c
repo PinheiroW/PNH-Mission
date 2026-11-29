@@ -19,6 +19,110 @@ class EDZ_QRestCallback extends RestCallback
 	}
 }
 
+// One budget per player, spent by the RPCs that cost the server the most: the menu payload serializes every visible
+// quest, the achievement list every medal, while a track or a close costs almost nothing. The bucket refills over
+// time, so normal play never notices it and a flood loses most of its requests. Dropped requests are not answered:
+// a client that loops on an answer would only feed itself.
+class EDZ_QRpcBudget
+{
+	float Tokens;
+	float At;
+}
+
+class EDZ_QRpcGuard
+{
+	static const float CAPACITY = 30.0;      // burst a player may spend at once
+	static const float REFILL = 0.01;        // tokens per millisecond (10 per second; all times are GetTickTime ms)
+	static const float FORGET_AFTER = 900000; // a bucket idle this long (15 min) belongs to a player who left without a clean disconnect
+
+	ref map<string, ref EDZ_QRpcBudget> m_Buckets;
+	float m_LastSweep;
+	int m_Dropped;
+	float m_LastReport;
+
+	void EDZ_QRpcGuard()
+	{
+		m_Buckets = new map<string, ref EDZ_QRpcBudget>;
+	}
+
+	// the full menu and the achievement list are the expensive answers; refresh is a menu too, but smaller
+	static int Cost(int sub, string arg)
+	{
+		if (sub == EDZ_QConst.C2S_OPEN)
+			return (arg == "refresh") ? 3 : 6;
+		if (sub == EDZ_QConst.C2S_CARD)
+			return 3;
+		if (sub == EDZ_QConst.C2S_ACH)
+			return 5;
+		if (sub == EDZ_QConst.C2S_ADMIN)
+			return 6;
+		if (sub == EDZ_QConst.C2S_TRACK || sub == EDZ_QConst.C2S_CLOSE)
+			return 1;
+		return 2;
+	}
+
+	bool Allow(string uid, int sub, string arg, float now)
+	{
+		if (uid == "")
+			return false;
+		EDZ_QRpcBudget b;
+		if (!m_Buckets.Find(uid, b))
+		{
+			b = new EDZ_QRpcBudget;
+			b.Tokens = CAPACITY;
+			b.At = now;
+			m_Buckets.Set(uid, b);
+		}
+		float elapsed = now - b.At;
+		if (elapsed > 0)
+		{
+			if (elapsed > FORGET_AFTER)
+				elapsed = FORGET_AFTER;
+			b.Tokens = Math.Min(CAPACITY, b.Tokens + elapsed * REFILL);
+			b.At = now;
+		}
+		int cost = Cost(sub, arg);
+		if (b.Tokens < cost)
+		{
+			m_Dropped++;
+			Report(now);
+			return false;
+		}
+		b.Tokens -= cost;
+		return true;
+	}
+
+	void Forget(string uid)
+	{
+		m_Buckets.Remove(uid);
+	}
+
+	// a kick or a crash can skip OnPlayerDisconnect: stale buckets go away once a minute, never during normal play
+	void Sweep(float now)
+	{
+		if (now - m_LastSweep < 60000)
+			return;
+		m_LastSweep = now;
+		TStringArray keys = m_Buckets.GetKeyArray();
+		foreach (string k : keys)
+		{
+			EDZ_QRpcBudget b;
+			if (m_Buckets.Find(k, b) && now - b.At > FORGET_AFTER)
+				m_Buckets.Remove(k);
+		}
+	}
+
+	// one line a minute at most: a flood must not become a log flood
+	void Report(float now)
+	{
+		if (now - m_LastReport < 60000)
+			return;
+		m_LastReport = now;
+		Print("[EDZ_Quests] RPC limit: " + m_Dropped.ToString() + " request(s) dropped");
+		m_Dropped = 0;
+	}
+}
+
 class EDZ_QuestServer extends EDZ_QuestServerAPI
 {
 	protected static ref EDZ_QuestServer s_Instance;
@@ -71,6 +175,8 @@ class EDZ_QuestServer extends EDZ_QuestServerAPI
 	bool m_HardlineWarned;                              // said once that Hardline is loaded with its reputation switched off
 	int m_TickCount;
 	bool m_Dressing;
+	ref EDZ_QRpcGuard m_RpcGuard;                       // per-player RPC budget (flood protection)
+	float m_LastReload;                                 // last admin "reload", to keep it from being hammered
 
 	static EDZ_QuestServer Get()
 	{
@@ -109,6 +215,7 @@ class EDZ_QuestServer extends EDZ_QuestServerAPI
 		m_EngagedAt = new map<string, float>;
 		m_ActionLog = new TStringArray;
 		m_Spawns = new map<string, ref array<Object>>;
+		m_RpcGuard = new EDZ_QRpcGuard;
 	}
 
 	override bool IsDressing()
@@ -272,6 +379,8 @@ class EDZ_QuestServer extends EDZ_QuestServerAPI
 		m_Online.Remove(uid);
 		m_LastPos.Remove(uid);
 		m_Playtime.Remove(uid);
+		if (m_RpcGuard)
+			m_RpcGuard.Forget(uid);
 		RemoveAllSpawnsOf(uid);
 		RecountObjectSets();
 		int d = m_Dirty.Find(uid);
@@ -2829,9 +2938,16 @@ class EDZ_QuestServer extends EDZ_QuestServerAPI
 			SendMenu(player, NearestNPC(player.GetPosition()), "Saia do veículo primeiro.");
 			return;
 		}
+		// MD-05: pending rewards are handed over by a mission NPC, never in the middle of the map (the journal keeps
+		// tracking and abandoning remote, but paying needs the same NPC that pays the quests)
+		EDZ_QNPCDef here = NearestNPC(player.GetPosition());
+		if (!here)
+		{
+			SendMenu(player, null, "Retire suas recompensas falando com um NPC de missões.");
+			return;
+		}
 		int n = 0;
 		int choicesLeft = 0;
-		EDZ_QNPCDef here = NearestNPC(player.GetPosition());
 		if (arg != "")
 		{
 			if (!ClaimChoice(player, pd, arg, here))
@@ -3442,6 +3558,8 @@ class EDZ_QuestServer extends EDZ_QuestServerAPI
 			m_LastDistance = now;
 		int nowS = EDZ_QUtil.NowSeconds();
 		UpdateNPCs(now);
+		if (m_RpcGuard)
+			m_RpcGuard.Sweep(now);
 
 		foreach (string uid, PlayerBase player : m_Online)
 		{
@@ -4314,6 +4432,19 @@ class EDZ_QuestServer extends EDZ_QuestServerAPI
 		Send(player, EDZ_QConst.S2C_MENU, json);
 	}
 
+	// AL-06: the client may ask for any quest id, so the server decides what that player may see. The card of a quest
+	// in progress is always allowed (journal, tracker); any other card needs the quest's own giver in front of the
+	// player, and a Hidden quest stays hidden until its prerequisites are met - the same rule the menu already uses.
+	bool QuestCardVisible(EDZ_QPlayerData pd, EDZ_QQuestDef q, EDZ_QNPCDef npc)
+	{
+		if (!pd || !q)
+			return false;
+		if (pd.FindActive(q.ID))
+			return true;
+		if (!npc || q.GiverNPC != npc.ID)
+			return false;
+		return !q.Hidden || PrereqsMet(pd, q);
+	}
 	// the full card of one quest (C2S_CARD): fetched by the client when the quest is selected
 	void SendCard(PlayerBase player, string questId)
 	{
@@ -4322,6 +4453,8 @@ class EDZ_QuestServer extends EDZ_QuestServerAPI
 		if (!pd || !q)
 			return;
 		EDZ_QNPCDef npc = NearestNPC(player.GetPosition());
+		if (!QuestCardVisible(pd, q, npc))
+			return;
 		Send(player, EDZ_QConst.S2C_CARD, EDZ_QJson<EDZ_QQuestInfo>.Save(QuestInfo(pd, q, npc, true)));
 	}
 
@@ -4490,10 +4623,24 @@ class EDZ_QuestServer extends EDZ_QuestServerAPI
 		Param2<int, string> p = new Param2<int, string>(0, "");
 		if (!ctx.Read(p))
 			return;
-		if (!player || !player.GetIdentity())
+		if (!player || !sender || !player.GetIdentity())
+			return;
+		// A client can address any networked object, so the body that received the message is not proof of who is
+		// acting: only the sender counts. A message aimed at another player's body (or at anything that is not the
+		// sender's own player) is dropped before any state is read or changed.
+		string uid = sender.GetId();
+		if (uid == "" || uid != player.GetIdentity().GetId())
+			return;
+		PlayerBase online;
+		if (!m_Online.Find(uid, online) || online != player)
 			return;
 		int sub = p.param1;
 		string arg = p.param2;
+		// after identity, before any work: a flood spends its own budget and the dropped requests are not answered
+		if (!m_RpcGuard)
+			m_RpcGuard = new EDZ_QRpcGuard;
+		if (!m_RpcGuard.Allow(uid, sub, arg, GetGame().GetTickTime()))
+			return;
 		if (sub == EDZ_QConst.C2S_OPEN)
 		{
 			if (arg == "journal")
@@ -4551,6 +4698,13 @@ class EDZ_QuestServer extends EDZ_QuestServerAPI
 				SendMessage(player, "Nenhum NPC de missões ao alcance.");
 				return;
 			}
+			// AL-06: a quest this player cannot see cannot be accepted either, and the refusal names no NPC and no level
+			EDZ_QQuestDef aq = FindQuest(arg);
+			if (aq && !QuestCardVisible(GetData(player), aq, an))
+			{
+				SendMessage(player, "Essa missão não está disponível aqui.");
+				return;
+			}
 			Accept(player, arg, an, false);
 		}
 		else if (sub == EDZ_QConst.C2S_TURNIN)
@@ -4580,6 +4734,7 @@ class EDZ_QuestServer extends EDZ_QuestServerAPI
 		}
 		else if (sub == EDZ_QConst.C2S_ADMIN)
 		{
+			// the body was already proven to be the sender's own player above, so this reads the sender's identity
 			if (!IsAdminPlayer(player))
 			{
 				SendMessage(player, "Apenas administradores.");
@@ -4592,6 +4747,9 @@ class EDZ_QuestServer extends EDZ_QuestServerAPI
 	// "list" | "reload" | "reset <who> <quest|all>" | "give <who> <quest>" | "complete <who> <quest>" | "stats <who>" | "achieve <who> <id>"
 	void Admin(PlayerBase player, string arg)
 	{
+		// defence in depth: the caller already checked the sender, and this is the identity that decides
+		if (!player || !player.GetIdentity() || !IsAdminPlayer(player))
+			return;
 		TStringArray parts = new TStringArray;
 		arg.Split(" ", parts);
 		if (parts.Count() == 0)
@@ -4617,6 +4775,14 @@ class EDZ_QuestServer extends EDZ_QuestServerAPI
 		}
 		if (cmd == "reload")
 		{
+			// reload rebuilds the NPCs and the object sets: one every 10 s is plenty, even for an admin
+			float reloadNow = GetGame().GetTickTime();
+			if (reloadNow - m_LastReload < 10000)
+			{
+				SendMessage(player, "Aguarde alguns segundos antes de recarregar novamente.");
+				return;
+			}
+			m_LastReload = reloadNow;
 			LoadConfig();
 			ArmTick();
 			SpawnNPCs();
