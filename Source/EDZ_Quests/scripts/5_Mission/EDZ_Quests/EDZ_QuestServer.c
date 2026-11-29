@@ -32,8 +32,8 @@ class EDZ_QRpcBudget
 class EDZ_QRpcGuard
 {
 	static const float CAPACITY = 30.0;      // burst a player may spend at once
-	static const float REFILL = 0.01;        // tokens per millisecond (10 per second; all times are GetTickTime ms)
-	static const float FORGET_AFTER = 900000; // a bucket idle this long (15 min) belongs to a player who left without a clean disconnect
+	static const float REFILL = 10.0;        // tokens per second (GetTickTime() is in seconds, not milliseconds)
+	static const float FORGET_AFTER = 900.0; // a bucket idle this long (15 min) belongs to a player who left without a clean disconnect
 
 	ref map<string, ref EDZ_QRpcBudget> m_Buckets;
 	float m_LastSweep;
@@ -100,7 +100,7 @@ class EDZ_QRpcGuard
 	// a kick or a crash can skip OnPlayerDisconnect: stale buckets go away once a minute, never during normal play
 	void Sweep(float now)
 	{
-		if (now - m_LastSweep < 60000)
+		if (now - m_LastSweep < 60.0)
 			return;
 		m_LastSweep = now;
 		TStringArray keys = m_Buckets.GetKeyArray();
@@ -115,7 +115,7 @@ class EDZ_QRpcGuard
 	// one line a minute at most: a flood must not become a log flood
 	void Report(float now)
 	{
-		if (now - m_LastReport < 60000)
+		if (now - m_LastReport < 60.0)
 			return;
 		m_LastReport = now;
 		Print("[EDZ_Quests] RPC limit: " + m_Dropped.ToString() + " request(s) dropped");
@@ -4441,6 +4441,10 @@ class EDZ_QuestServer extends EDZ_QuestServerAPI
 			return false;
 		if (pd.FindActive(q.ID))
 			return true;
+		// a quest this player already finished is part of his record: its card stays readable (stale menu entry,
+		// repeatable quest, future history view), and nothing in it is new to him
+		if (pd.FindCompleted(q.ID))
+			return true;
 		if (!npc || q.GiverNPC != npc.ID)
 			return false;
 		return !q.Hidden || PrereqsMet(pd, q);
@@ -4620,9 +4624,8 @@ class EDZ_QuestServer extends EDZ_QuestServerAPI
 
 	override void OnRPC(PlayerBase player, PlayerIdentity sender, ParamsReadContext ctx)
 	{
-		Param2<int, string> p = new Param2<int, string>(0, "");
-		if (!ctx.Read(p))
-			return;
+		// identity first: none of these checks needs the payload, and a forged or misaddressed message is dropped
+		// before a single byte of it is read
 		if (!player || !sender || !player.GetIdentity())
 			return;
 		// A client can address any networked object, so the body that received the message is not proof of who is
@@ -4632,7 +4635,14 @@ class EDZ_QuestServer extends EDZ_QuestServerAPI
 		if (uid == "" || uid != player.GetIdentity().GetId())
 			return;
 		PlayerBase online;
-		if (!m_Online.Find(uid, online) || online != player)
+		if (!m_Online.Find(uid, online))
+			return;
+		// a respawn creates a new body for the same uid and the engine only calls InvokeOnConnect on connect and on
+		// the first ready: the uid is rebound to the body that proved the identity, instead of muting the player
+		if (online != player)
+			m_Online.Set(uid, player);
+		Param2<int, string> p = new Param2<int, string>(0, "");
+		if (!ctx.Read(p))
 			return;
 		int sub = p.param1;
 		string arg = p.param2;
@@ -4777,7 +4787,7 @@ class EDZ_QuestServer extends EDZ_QuestServerAPI
 		{
 			// reload rebuilds the NPCs and the object sets: one every 10 s is plenty, even for an admin
 			float reloadNow = GetGame().GetTickTime();
-			if (reloadNow - m_LastReload < 10000)
+			if (reloadNow - m_LastReload < 10.0)
 			{
 				SendMessage(player, "Aguarde alguns segundos antes de recarregar novamente.");
 				return;
